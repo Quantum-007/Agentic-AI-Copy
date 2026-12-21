@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      QUANTUM_REQUIRE_AUTH: "false"
+      QUANTUM_OPENAI_API_KEY: ${QUANTUM_OPENAI_API_KEY:-}
+      QUANTUM_ANTHROPIC_API_KEY: ${QUANTUM_ANTHROPIC_API_KEY:-}
+      QUANTUM_GOOGLE_API_KEY: ${QUANTUM_GOOGLE_API_KEY:-}
+      QUANTUM_GROQ_API_KEY: ${QUANTUM_GROQ_API_KEY:-}
+
+  console:
+    build: ./console
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
